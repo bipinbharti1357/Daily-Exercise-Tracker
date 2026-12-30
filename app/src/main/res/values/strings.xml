@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Daily Exercise Tracker</string>
+
+    <string name="nav_dashboard">Home</string>
+    <string name="nav_tasks">Tasks</string>
+    <string name="nav_history">History</string>
+    <string name="nav_exercises">Exercises</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="ok">OK</string>
+
+    <string name="today">Today</string>
+    <string name="percent">%1$d%%</string>
+    <string name="count_of_target">%1$d / %2$d</string>
+    <string name="stat_total">Total</string>
+    <string name="stat_completed">Completed</string>
+    <string name="stat_pending">Pending</string>
+    <string name="hold_hint">Hold + or − to change by %1$d</string>
+    <string name="no_active_exercises">No active exercises</string>
+    <string name="no_active_exercises_hint">Add or enable an exercise to start today\'s workout.</string>
+    <string name="manage_exercises">Manage exercises</string>
+    <string name="increase">Increase %1$s</string>
+    <string name="decrease">Decrease %1$s</string>
+    <string name="change_by">Change by %1$d</string>
+    <string name="mark_completed">Mark %1$s completed</string>
+    <string name="day_progress_description">%1$d%% of the workout completed</string>
+
+    <string name="unit_reps">reps</string>
+    <string name="unit_seconds">sec</string>
+    <string name="unit_minutes">min</string>
+    <string name="type_reps">Reps</string>
+    <string name="type_seconds">Seconds</string>
+    <string name="type_minutes">Minutes</string>
+
+    <string name="details_title">Exercise details</string>
+    <string name="daily_target">Daily target</string>
+    <string name="completed_count">Completed</string>
+    <string name="remaining_count">Remaining</string>
+    <string name="signed_plus">+%1$d</string>
+    <string name="signed_minus">−%1$d</string>
+    <string name="complete_exercise">Mark as completed</string>
+    <string name="clear_exercise">Clear progress</string>
+    <string name="exercise_unavailable">This exercise is not part of today\'s workout.</string>
+
+    <string name="add_exercise">Add exercise</string>
+    <string name="edit_exercise">Edit exercise</string>
+    <string name="edit_named">Edit %1$s</string>
+    <string name="delete_named">Delete %1$s</string>
+    <string name="move_up_named">Move %1$s up</string>
+    <string name="move_down_named">Move %1$s down</string>
+    <string name="enable_named">Enable %1$s</string>
+    <string name="field_name">Name</string>
+    <string name="field_target">Daily target</string>
+    <string name="take_photo">Take photo</string>
+    <string name="choose_photo">Choose photo</string>
+    <string name="error_no_camera_app">No camera app found</string>
+    <string name="remove_photo">Remove photo</string>
+    <string name="error_photo_unreadable">This photo can\'t be opened. Choose another one.</string>
+    <string name="error_name_empty">Enter a name</string>
+    <string name="error_name_long">Too long (maximum length: %1$d)</string>
+    <string name="error_name_duplicate">You already have an exercise with this name</string>
+    <string name="error_target_number">Enter a whole number</string>
+    <string name="error_target_range">Enter a number from %1$d to %2$d</string>
+    <string name="delete_title">Delete %1$s?</string>
+    <string name="delete_message">It will be removed from your list and from today\'s workout. Past days in History are kept.</string>
+    <string name="no_exercises">Your list is empty</string>
+    <string name="no_exercises_hint">Add an exercise, or restore the default list in Settings.</string>
+
+    <string name="tasks_title">Daily tasks</string>
+    <string name="tasks_done">%1$d of %2$d done</string>
+    <string name="add_task">Add task</string>
+    <string name="edit_task">Edit task</string>
+    <string name="field_task">Task</string>
+    <string name="error_task_empty">Enter a task</string>
+    <string name="previous_day">Previous day</string>
+    <string name="next_day">Next day</string>
+    <string name="go_to_today">Go to today</string>
+    <string name="no_tasks">No tasks yet</string>
+    <string name="no_tasks_hint">Add the things you want to do on this day.</string>
+    <string name="delete_task_title">Delete task?</string>
+    <string name="delete_task_message">\"%1$s\" will be removed from this day.</string>
+
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <string name="no_record">No workout recorded on this day.</string>
+    <string name="exercises_completed">Exercises completed</string>
+    <string name="total_progress">Total progress</string>
+    <string name="calendar_day_recorded">%1$s, %2$d%% completed</string>
+    <string name="calendar_day_empty">%1$s, no workout recorded</string>
+
+    <string name="section_appearance">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="section_notifications">Notifications</string>
+    <string name="daily_reminder">Daily reminder</string>
+    <string name="daily_reminder_hint">Only sent when exercises are still pending</string>
+    <string name="reminder_time">Reminder time</string>
+    <string name="section_data">Workout data</string>
+    <string name="reset_today">Reset today\'s progress</string>
+    <string name="reset_today_hint">Sets every exercise back to zero for today</string>
+    <string name="reset_today_message">Today\'s counts go back to zero. Past days in History are kept.</string>
+    <string name="reset">Reset</string>
+    <string name="restore_defaults">Restore default exercises</string>
+    <string name="restore_defaults_hint">Replaces your list with the original exercises</string>
+    <string name="restore_defaults_message">Exercises you added are removed and the defaults get their original targets back. Past days in History are kept.</string>
+    <string name="restore">Restore</string>
+    <string name="message_reset_done">Today\'s progress was reset</string>
+    <string name="message_restore_done">Default exercises restored</string>
+    <string name="message_permission_denied">Allow notifications in system settings to get reminders</string>
+
+    <string name="reminder_channel_name">Daily reminder</string>
+    <string name="reminder_title">Time for today\'s workout</string>
+    <plurals name="reminder_text">
+        <item quantity="one">%1$d exercise left today</item>
+        <item quantity="other">%1$d exercises left today</item>
+    </plurals>
+</resources>
