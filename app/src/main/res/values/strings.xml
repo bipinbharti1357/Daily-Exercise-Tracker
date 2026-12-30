@@ -93,6 +93,21 @@
     <string name="calendar_day_recorded">%1$s, %2$d%% completed</string>
     <string name="calendar_day_empty">%1$s, no workout recorded</string>
 
+    <string name="history_calendar">Calendar</string>
+    <string name="history_graph">Graph</string>
+    <string name="stats_week">Week</string>
+    <string name="stats_month">Month</string>
+    <string name="stats_year">Year</string>
+    <string name="stats_previous">Previous period</string>
+    <string name="stats_next">Next period</string>
+    <string name="stats_hint">Workout completed. Tap a bar for details.</string>
+    <string name="stats_empty">No workouts recorded in this period</string>
+    <string name="stats_month_average">%1$s, average %2$d%% completed</string>
+    <string name="stats_average">Average</string>
+    <string name="stats_recorded_days">Days recorded</string>
+    <string name="stats_completed_days">Days at 100%</string>
+    <string name="stats_note">Days without a recorded workout are not part of the average.</string>
+
     <string name="section_appearance">Appearance</string>
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>

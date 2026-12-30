@@ -13,6 +13,13 @@ fun formatFullDate(date: LocalDate): String =
 fun formatShortDate(date: LocalDate): String =
     date.format(DateTimeFormatter.ofPattern("EEE, d MMM yyyy"))
 
+/** For example "28 Dec 2026 – 3 Jan 2027"; the first year is left out when both are the same. */
+fun formatDateRange(from: LocalDate, to: LocalDate): String {
+    val fromPattern = if (from.year == to.year) "d MMM" else "d MMM yyyy"
+    return from.format(DateTimeFormatter.ofPattern(fromPattern)) + " – " +
+        to.format(DateTimeFormatter.ofPattern("d MMM yyyy"))
+}
+
 fun formatMonth(month: YearMonth): String = month.format(DateTimeFormatter.ofPattern("LLLL yyyy"))
 
 /** Calendar rows of seven cells for [month]; cells outside the month are null. */

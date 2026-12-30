@@ -2,6 +2,8 @@ package com.example.dailyexercisetracker.domain.usecase
 
 import com.example.dailyexercisetracker.domain.model.DEFAULT_EXERCISES
 import com.example.dailyexercisetracker.domain.model.DailyWorkout
+import com.example.dailyexercisetracker.domain.model.StatsPeriod
+import com.example.dailyexercisetracker.domain.model.WorkoutStats
 import com.example.dailyexercisetracker.domain.repository.DateProvider
 import com.example.dailyexercisetracker.domain.repository.ExerciseRepository
 import com.example.dailyexercisetracker.domain.repository.ProgressRepository
@@ -50,6 +52,15 @@ class ObserveMonthHistoryUseCase @Inject constructor(
     operator fun invoke(month: YearMonth): Flow<Map<LocalDate, DailyWorkout>> =
         workoutRepository.observeWorkouts(month.atDay(1), month.atEndOfMonth())
             .map { workouts -> workouts.associateBy { it.date } }
+}
+
+/** Completion statistics of the [StatsPeriod] that starts on the given day. */
+class ObserveWorkoutStatsUseCase @Inject constructor(
+    private val workoutRepository: WorkoutHistoryRepository,
+) {
+    operator fun invoke(period: StatsPeriod, from: LocalDate): Flow<WorkoutStats> =
+        workoutRepository.observeWorkouts(from, period.shift(from, 1).minusDays(1))
+            .map { WorkoutStats.create(period, from, it) }
 }
 
 /** Adds [delta] (which may be negative), keeping the count between zero and the target. */

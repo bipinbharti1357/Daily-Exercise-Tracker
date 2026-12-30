@@ -34,5 +34,7 @@ the database is the only source of truth.
   means an empty `exercises` table can only be a first launch, which is when defaults are inserted.
 - Exercise photos are copied (reduced to 1024 px) into app storage; the database stores only the file name.
 - Daily tasks (the to-do list) belong to one date and do not repeat; unfinished tasks stay on their day.
+- The graphs in History plot that overall completion per day, or its monthly average for a year. Days without
+  a record have no bar and are left out of averages.
 - Overall completion is the average of each exercise's completion, because reps, seconds and minutes
   cannot be added together.

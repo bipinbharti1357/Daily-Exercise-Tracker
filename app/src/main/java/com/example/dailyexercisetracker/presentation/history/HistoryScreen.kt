@@ -13,6 +13,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -38,29 +41,55 @@ fun HistoryRoute(viewModel: HistoryViewModel = hiltViewModel()) {
     HistoryScreen(state, viewModel::onEvent)
 }
 
+private enum class HistoryView { CALENDAR, GRAPH }
+
+/** [graph] is a slot because the graph has its own ViewModel. */
 @Composable
-fun HistoryScreen(state: HistoryUiState, onEvent: (HistoryEvent) -> Unit) {
+fun HistoryScreen(
+    state: HistoryUiState,
+    onEvent: (HistoryEvent) -> Unit,
+    graph: @Composable () -> Unit = { StatsRoute() },
+) {
+    var view by rememberSaveable { mutableStateOf(HistoryView.CALENDAR) }
     CenteredContent {
         Column(
             modifier = Modifier.verticalScroll(rememberScrollState()).padding(ScreenPadding),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             ScreenTitle(stringResource(R.string.nav_history))
-            AppCard { MonthCalendar(state, onEvent, Modifier.padding(12.dp)) }
-            Text(formatFullDate(state.selectedDate), style = MaterialTheme.typography.titleMedium)
-            val workout = state.selectedWorkout
-            when {
-                workout != null -> {
-                    DaySummaryCard(workout)
-                    DayExercisesCard(workout.exercises)
-                }
-                !state.isLoading -> Text(
-                    stringResource(R.string.no_record),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            SegmentedSelector(
+                options = HistoryView.entries,
+                selected = view,
+                label = {
+                    stringResource(
+                        if (it == HistoryView.CALENDAR) R.string.history_calendar else R.string.history_graph,
+                    )
+                },
+                onSelect = { view = it },
+            )
+            when (view) {
+                HistoryView.CALENDAR -> CalendarContent(state, onEvent)
+                HistoryView.GRAPH -> graph()
             }
         }
+    }
+}
+
+@Composable
+private fun CalendarContent(state: HistoryUiState, onEvent: (HistoryEvent) -> Unit) {
+    AppCard { MonthCalendar(state, onEvent, Modifier.padding(12.dp)) }
+    Text(formatFullDate(state.selectedDate), style = MaterialTheme.typography.titleMedium)
+    val workout = state.selectedWorkout
+    when {
+        workout != null -> {
+            DaySummaryCard(workout)
+            DayExercisesCard(workout.exercises)
+        }
+        !state.isLoading -> Text(
+            stringResource(R.string.no_record),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
