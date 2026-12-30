@@ -10,6 +10,13 @@ DataStore, WorkManager. Minimum Android version: 8.0 (API 26).
 ./gradlew :app:testDebugUnitTest    # all tests; no device needed (Robolectric)
 ```
 
+## Automatic builds
+
+`.github/workflows/android.yml` runs the tests for every pull request and every push to `main`. Merging into the
+`release` branch also builds the APK and publishes it under Releases. The repository secret
+`DEBUG_KEYSTORE_BASE64` (`base64 -w0 ~/.android/debug.keystore`) keeps the signing key the same between
+builds, so a new APK installs over the old one without losing data.
+
 ## Structure
 
 ```
